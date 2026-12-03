@@ -8,15 +8,15 @@ const MOMENT = Date.UTC(2026, 10, 21, 20, 38, 53);
 const INDIA = -330;
 
 test("a date field stamps the signer's own day by default", () => {
-  assert.equal(formatSigningDate(MOMENT, INDIA), "November 22, 2026");
-  assert.equal(formatSigningDate(MOMENT, INDIA, "date"), "November 22, 2026");
+  assert.equal(formatSigningDate(MOMENT, INDIA), "22 November 2026");
+  assert.equal(formatSigningDate(MOMENT, INDIA, "date"), "22 November 2026");
 });
 
 test("the time is the signer's own, with its offset from UTC", () => {
   assert.equal(formatSigningDate(MOMENT, INDIA, "time"), "2:08 AM (UTC+05:30)");
   assert.equal(
     formatSigningDate(MOMENT, INDIA, "date_time"),
-    "November 22, 2026, 2:08 AM (UTC+05:30)",
+    "22 November 2026, 2:08 AM (UTC+05:30)",
   );
   assert.equal(formatSigningDate(MOMENT, 300, "time"), "3:38 PM (UTC-05:00)");
   assert.equal(formatSigningDate(MOMENT, 0, "time"), "8:38 PM (UTC)");
