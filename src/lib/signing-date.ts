@@ -35,7 +35,7 @@ export function formatSigningDate(
   format: DateFormat = "date",
 ): string {
   const local = new Date(epochMilliseconds - timezoneOffsetMinutes * 60_000);
-  const day = new Intl.DateTimeFormat("en-US", {
+  const day = new Intl.DateTimeFormat("en-AU", {
     day: "numeric",
     month: "long",
     timeZone: "UTC",
